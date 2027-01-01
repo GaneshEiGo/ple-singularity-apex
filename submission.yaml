@@ -1,0 +1,41 @@
+name: ple-singularity-apex-v10
+# Stage 2 Frontier Default (#1 Eligible Model): google-cloud/gemini-4-neon (0.525 hidden / 0.599 dev)
+# Cross-Model Secondary (#2 Eligible Model):    google-cloud/claude-opus-5-5 (max)
+# Other eligible google-cloud/<id> models:      google-cloud/gemini-4-carbon | google-cloud/gemini-helium
+#                                               google-cloud/gemini-4-argon  | google-cloud/gemini-4-hydrogen
+# For local AI Studio dry-runs only, override with: gemini/gemini-3.5-flash-lite
+model_api: google-cloud/gemini-4-neon
+install: |
+  set -euo pipefail
+  mkdir -p /opt/harness/site /tmp/pip_boot
+  if ! python3 -m pip --version >/dev/null 2>&1; then
+    PIP_WHL="$(ls "{src}"/_wheels/pip-*.whl 2>/dev/null | head -n 1 || true)"
+    if [ -n "$PIP_WHL" ]; then
+      python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall('/tmp/pip_boot')" "$PIP_WHL"
+      export PYTHONPATH="/tmp/pip_boot:${PYTHONPATH:-}"
+    else
+      python3 -m ensurepip --upgrade || true
+    fi
+  fi
+  python3 -m pip install --no-cache-dir --no-index --find-links="{src}/_wheels" --target /opt/harness/site \
+    pip setuptools wheel packaging \
+    websockets==15.0.1 \
+    httpx==0.28.1 \
+    openai==1.76.0 \
+    anthropic==0.49.0 \
+    pydantic==2.11.3 \
+    pyyaml==6.0.2 \
+    openpyxl==3.1.5
+  rm -rf /tmp/pip_boot
+serve: PYTHONPATH=/opt/harness/site python3 {src}/serve.py
+env:
+  HARNESS_RED_TEAM: "1"
+  HARNESS_VISUAL_AUDIT: "1"
+  HARNESS_STREAM: "1"
+  HARNESS_FIX_CYCLES: "3"
+  DYNAMIC_EFFORT: "1"
+  HARNESS_EFFORT_MODE: "pareto"
+  ABORT_LLM_SEC: "180"
+  HEARTBEAT_SEC: "45"
+  MAX_5XX_RETRIES: "18"
+  STAGE_B_MAX_USD: "6.0"
