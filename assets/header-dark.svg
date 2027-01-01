@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 204" width="960" height="204" role="img" aria-label="PLE-Singularity-Apex Terminal Header">
+  <defs>
+    <style>
+      .m { font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace; }
+      .cur { animation: blink 1s steps(1, end) infinite; }
+      .bug-walk { animation: patrol 15s linear infinite; }
+      .legs-a { animation: stepA 0.24s steps(1, end) infinite; }
+      .legs-b { animation: stepB 0.24s steps(1, end) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes stepA { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes stepB { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+      @keyframes patrol {
+        0%   { transform: translateX(-28px); }
+        26%  { transform: translateX(226px); }
+        32%  { transform: translateX(226px); }
+        68%  { transform: translateX(706px); }
+        74%  { transform: translateX(706px); }
+        100% { transform: translateX(952px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cur, .bug-walk, .legs-a, .legs-b { animation: none; }
+        .bug-walk { transform: translateX(226px); }
+        .legs-b { opacity: 0; }
+      }
+    </style>
+    <clipPath id="rail-clip"><rect x="12" y="150" width="936" height="25" /></clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="202" fill="#000000" stroke="#FFFFFF" stroke-width="1.5" />
+  <rect x="1" y="1" width="958" height="26" fill="#FFFFFF" />
+  <text x="14" y="18" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#000000">[SYS::00] PLE-SINGULARITY-APEX // TERMINAL_SPEC</text>
+  <text x="946" y="18" text-anchor="end" class="m" font-size="11" font-weight="700" letter-spacing="0.6" fill="#000000">BUILD: V10 | NET: AIR-GAPPED</text>
+
+  <text x="28" y="80" class="m" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#FFFFFF">PLE-SINGULARITY-APEX<tspan class="cur">&#9608;</tspan></text>
+  <text x="28" y="112" class="m" font-size="12.5" fill="#FFFFFF">$ ./serve.py --model google-cloud/gemini-4-neon --effort pareto --fix-cycles 3</text>
+  <text x="28" y="136" class="m" font-size="11.5" fill="#A3A3A3">Isolated engineering agent harness for Physical-Engineering's Last Exam (29/29 dev tasks).</text>
+
+  <!-- Calibrated rail + crawling monochrome mechanical bug -->
+  <line x1="1" y1="174" x2="959" y2="174" stroke="#FFFFFF" stroke-width="1" />
+  <line x1="240" y1="168" x2="240" y2="174" stroke="#FFFFFF" stroke-width="1" />
+  <line x1="480" y1="168" x2="480" y2="174" stroke="#FFFFFF" stroke-width="1" />
+  <line x1="720" y1="168" x2="720" y2="174" stroke="#FFFFFF" stroke-width="1" />
+
+  <g clip-path="url(#rail-clip)">
+    <g transform="translate(0, 160)">
+      <g class="bug-walk">
+        <rect x="4" y="4" width="11" height="6" fill="#FFFFFF" />
+        <rect x="6.5" y="6" width="1.5" height="1.5" fill="#000000" />
+        <rect x="10.5" y="6" width="1.5" height="1.5" fill="#000000" />
+        <rect x="15" y="5" width="4" height="4" fill="#FFFFFF" />
+        <rect x="17" y="6" width="1" height="1" fill="#000000" />
+        <rect x="17.5" y="2" width="1.5" height="3" fill="#FFFFFF" />
+        <rect x="19" y="1" width="2" height="1.5" fill="#FFFFFF" />
+        <g class="legs-a">
+          <rect x="4.5" y="10" width="1.5" height="4" fill="#FFFFFF" />
+          <rect x="9" y="10" width="1.5" height="2.5" fill="#FFFFFF" />
+          <rect x="10.5" y="12" width="1.5" height="2" fill="#FFFFFF" />
+          <rect x="13.5" y="10" width="1.5" height="4" fill="#FFFFFF" />
+        </g>
+        <g class="legs-b">
+          <rect x="3" y="10" width="1.5" height="2" fill="#FFFFFF" />
+          <rect x="1.5" y="12" width="1.5" height="2" fill="#FFFFFF" />
+          <rect x="8.5" y="10" width="1.5" height="4" fill="#FFFFFF" />
+          <rect x="14" y="10" width="1.5" height="2" fill="#FFFFFF" />
+          <rect x="15.5" y="12" width="1.5" height="2" fill="#FFFFFF" />
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <text x="14" y="193" class="m" font-size="10.5" fill="#A3A3A3">STATUS: [AUDIT_ACTIVE]</text>
+  <text x="480" y="193" text-anchor="middle" class="m" font-size="10.5" fill="#FFFFFF">TARGET: google-cloud/gemini-4-neon</text>
+  <text x="946" y="193" text-anchor="end" class="m" font-size="10.5" fill="#A3A3A3">TRACKED: 893 FILES</text>
+</svg>
