@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 144" width="960" height="144" role="img" aria-label="PLE-Singularity-Apex Terminal Footer">
+  <defs>
+    <style>
+      .m { font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace; }
+      .cur { animation: blink 1s steps(1, end) infinite; }
+      .bob { animation: idleBob 1.8s steps(1, end) infinite; }
+      .arm-down { animation: waveA 2.4s steps(1, end) infinite; }
+      .arm-up   { animation: waveB 2.4s steps(1, end) infinite; }
+      .eyelid   { animation: wink 4.6s steps(1, end) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes idleBob { 0%, 49% { transform: translateY(0px); } 50%, 100% { transform: translateY(-2px); } }
+      @keyframes waveA { 0%, 72%, 100% { opacity: 1; } 73%, 96% { opacity: 0; } }
+      @keyframes waveB { 0%, 72%, 100% { opacity: 0; } 73%, 96% { opacity: 1; } }
+      @keyframes wink { 0%, 91%, 100% { opacity: 0; } 92%, 96% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cur, .bob, .arm-down, .arm-up, .eyelid { animation: none; }
+        .arm-up, .eyelid { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="142" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
+  <rect x="1" y="1" width="958" height="26" fill="#0A0A0A" />
+  <text x="16" y="18" class="m" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#FAFAFA">[02 // END_OF_TRANSMISSION]</text>
+  <text x="944" y="18" text-anchor="end" class="m" font-size="10.5" font-weight="700" fill="#FAFAFA">EXIT_CODE: 0  |  ALL_CHECKS_GREEN</text>
+
+  <!-- Left: Dry engineering sign-off -->
+  <text x="28" y="60" class="m" font-size="12.5" font-weight="700" fill="#0A0A0A">$ echo "56 hidden tasks. Zero internet. One very patient harness."</text>
+  <text x="28" y="85" class="m" font-size="11.5" fill="#525252">&gt; 29/29 dev deliverables verified. Coffee spent is outside submission.yaml scope.</text>
+  <text x="28" y="114" class="m" font-size="11.5" fill="#0A0A0A">ganesh@ple-singularity-apex:~$ <tspan class="cur">&#9608;</tspan></text>
+
+  <!-- Right: Pixel-Droid at Terminal Desk -->
+  <rect x="752" y="27" width="207" height="115" fill="#F5F5F5" />
+  <line x1="752" y1="27" x2="752" y2="143" stroke="#0A0A0A" stroke-width="1.5" />
+
+  <g shape-rendering="crispEdges">
+    <!-- Desk surface -->
+    <rect x="780" y="110" width="150" height="2" fill="#0A0A0A" />
+
+    <!-- Pixel CRT Monitor -->
+    <rect x="866" y="72" width="46" height="32" fill="#0A0A0A" />
+    <rect x="870" y="76" width="38" height="22" fill="#FFFFFF" />
+    <rect x="874" y="82" width="18" height="2" fill="#0A0A0A" />
+    <rect x="874" y="88" width="10" height="2" fill="#525252" />
+    <rect class="cur" x="886" y="88" width="4" height="2" fill="#0A0A0A" />
+    <rect x="884" y="104" width="10" height="6" fill="#0A0A0A" />
+
+    <!-- Idle Pixel-Droid -->
+    <g transform="translate(806, 90)">
+      <g class="bob">
+        <rect x="6" y="0" width="2" height="2" fill="#0A0A0A" />
+        <rect x="16" y="0" width="2" height="2" fill="#0A0A0A" />
+        <rect x="4" y="2" width="16" height="12" fill="#0A0A0A" />
+        <rect x="0" y="6" width="4" height="4" fill="#0A0A0A" />
+        <rect class="arm-down" x="20" y="6" width="4" height="4" fill="#0A0A0A" />
+        <rect class="arm-up"   x="20" y="3" width="4" height="4" fill="#0A0A0A" />
+        <rect x="8" y="6" width="2" height="3" fill="#FFFFFF" />
+        <rect x="14" y="6" width="2" height="3" fill="#FFFFFF" />
+        <rect class="eyelid" x="8" y="6" width="8" height="3" fill="#0A0A0A" />
+      </g>
+      <rect x="6" y="14" width="3" height="6" fill="#0A0A0A" />
+      <rect x="15" y="14" width="3" height="6" fill="#0A0A0A" />
+    </g>
+  </g>
+
+  <text x="855" y="130" text-anchor="middle" class="m" font-size="9.5" letter-spacing="0.6" fill="#525252">IDLE // AWAITING_STAGE_2</text>
+</svg>
