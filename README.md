@@ -1,47 +1,91 @@
-# minimal: a short tool-calling loop on Gemini 3.8 Flash
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="PLE-Singularity-Apex: Autonomous engineering agent harness for Physical-Engineering's Last Exam" src="assets/hero-light.svg" width="100%">
+</picture>
 
-The smallest complete harness in this repository (under 250 lines of code in
-`serve.py`, built on `taskbridge.py`) and the easiest starting point for a
-custom agent. It calls the Google-sponsored `google-cloud/gemini-3.8-flash`
-model, so it needs no API key.
+<br>
 
-## How it works
+## What This Project Does
 
-`solve(session)` in `serve.py` implements the entire agent loop:
+Physical-Engineering's Last Exam (PLEBench) tests whether an AI system can finish real engineering work inside an isolated computer, including simulations, CAD models, technical reports, and verification scripts, under a multi-hour limit per task.
 
-1. Sends a concise system prompt, the task instruction, and three tools (`bash`, `read_file`, and `write_file`).
-2. Executes each tool call inside the task container via `session.exec`,
-   `session.read_file`, or `session.write_file`, and returns the output to the
-   model along with the remaining task time in minutes.
-3. When the model responds without calling a tool, that response becomes
-   `final_message`. If a response is empty or truncated at the token limit, the
-   loop nudges the model to continue (up to `MAX_NUDGES = 3` times) and
-   concatenates truncated replies.
-4. Four minutes before the task deadline (`WRAP_UP_SEC`), any in-flight model call is cancelled and the model is asked for its final summary with `tool_choice="none"`.
-5. Transient API failures (`429`, `5xx`, or dropped connections) are logged and retried with backoff (`RETRY_WAITS`, 5 seconds to 2 minutes, stopping before the wrap-up deadline) without polluting the conversation history. If the endpoint returns a `400` context-length error, the older half of long tool outputs is trimmed to the first 1,000 characters (`CUT_KEEP`) and the call is retried.
+A language model alone cannot open terminals, inspect errors, or check generated files. **PLE-Singularity-Apex (`v10`)** is the control layer between the model and the workspace. It runs commands inside the sandbox, inspects its own outputs with red-team and visual checks, fixes defects across up to three repair cycles, and manages compute budget per task.
 
-Every non-empty text response updates `session.final_message` so `taskbridge`
-still sends the latest summary if the task is cancelled. Token usage is reported
-after each call via `session.usage`. Assistant messages are appended via
-`model_dump()` so provider-specific fields (like Gemini's thought signatures)
-are preserved across turns.
+---
 
-| File | Purpose |
-|---|---|
-| `serve.py` | Agent loop and tool definitions |
-| `taskbridge.py` | Serve protocol implementation (shared across Python samples) |
-| `requirements.txt` | Pinned `openai` and `websockets` dependencies |
-| `submission.yaml` | Model declaration, build command, and server startup command |
+## How It Works
 
-## Customizing
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg">
+  <img alt="Runtime architecture connecting the isolated PLE task container, serve.py agent harness, and Gemini 4 Neon endpoint" src="assets/architecture-light.svg" width="100%">
+</picture>
 
-Because the OpenAI SDK reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` (which the evaluator sets for every model), you can switch to any model in [`docs/models.md`](../../docs/models.md) just by changing `model_api` in `submission.yaml`.
+1. **Task Container:** Holds the engineering tools, input data, and grading workspace with no outbound internet access.
+2. **Offline Harness (`serve.py`):** Installs all Python dependencies directly from `_wheels/` into `/opt/harness/site` with `--no-index`, then serves the WebSocket protocol.
+3. **Verification & Resilience:** Runs red-team critique (`HARNESS_RED_TEAM=1`), visual output inspection (`HARNESS_VISUAL_AUDIT=1`), up to 3 repair passes (`HARNESS_FIX_CYCLES=3`), Pareto dynamic effort allocation, 45-second heartbeats, and 18 retries on transient 5xx API errors.
+4. **Model Endpoint:** Targets `google-cloud/gemini-4-neon` during Stage 2 evaluation with a `$6.00` Stage B spend cap (`STAGE_B_MAX_USD=6.0`).
 
-- For models with smaller context windows, set a lower `MAX_OUTPUT_TOKENS` (default `32000`) under `env:` in `submission.yaml`.
-- To try it locally without a Google Cloud project for `kit/model_proxy`, set
-  `model_api: gemini/gemini-3.8-flash` and put `GEMINI_API_KEY` in your
-  environment or `--env-file`. That entry runs locally only; submit it with a
-  `google-cloud/<id>` model.
-- See the [Kaggle competition page](https://www.kaggle.com/competitions/physical-engineerings-last-exam) for rules on generating `artifacts/` with a different model before you submit.
+---
 
-To keep the code minimal, this starter omits task MCP tools (so `kit check` prints a warning at the `mcp` stage), streaming, and compaction into notes (it only cuts old tool results once the context is full). See [`custom-openai`](../custom-openai/) for a full harness with those features, or [`plan-verify`](../plan-verify/) for a multi-role planner/worker/verifier loop built on `minimal`.
+## At a Glance
+
+| Item | Configuration |
+| :--- | :--- |
+| Submission Name | `ple-singularity-apex-v10` |
+| Stage 2 Target Model | `google-cloud/gemini-4-neon` (defined in `submission.yaml`) |
+| Local Dev Artifact Model | `gemini/gemini-3.5-flash-lite` (used to generate banked `artifacts/`) |
+| Packaged Dev Coverage | 29 / 29 public dev tasks (`artifacts/manifest.json`) |
+| Dependency Bootstrap | 100% offline from `_wheels/` (`--no-index`) |
+| Verification Controls | Red-team audit, visual audit, 3 fix cycles, Pareto dynamic effort |
+
+---
+
+## Model & Artifact Transparency
+
+To keep local development costs manageable while matching the required output format, the unpacked outputs in `artifacts/` were generated locally with `gemini/gemini-3.5-flash-lite`. For Stage 2 evaluation on the hidden test set, `submission.yaml` targets the official Google-sponsored model `google-cloud/gemini-4-neon`.
+
+---
+
+## Repository Structure
+
+```text
+ple-singularity-apex/
+├── serve.py              # WebSocket agent server, tool loop, red-team and visual audit runtime
+├── submission.yaml       # Offline wheel install script, serve entrypoint, and Stage 2 model_api
+├── _wheels/              # Bundled Python wheels for air-gapped /opt/harness/site installation
+├── artifacts/            # Unpacked dev-set deliverables across all 29 public tasks
+├── assets/               # Minimal monochrome light/dark SVGs rendered in this README
+├── harness/              # Core agent modules, prompts, and verification logic
+├── scripts/            
+├── tests/              
+├── LICENSE               # Open-source competition license
+├── README.md             # Project overview and verification guide
+└── taskbridge.py       
+```
+
+---
+
+## Verification
+
+Run the official PLE Competition Kit checks against this repository:
+
+```bash
+uv run python -m kit check /path/to/ple-singularity-apex
+uv run python -m kit artifacts /path/to/ple-singularity-apex
+```
+
+Both commands verify `submission.yaml`, the offline container install and `serve.py` contract, and the unpacked `artifacts/` directory.
+
+---
+
+## Citation
+
+```bibtex
+@misc{han2026ple,
+  title  = {{PLE}: Physical-Engineering's Last Exam},
+  author = {Rujun Han and Yufan Zhuang and Arijit Ray and Han Yu and Zhongying CuiZhu and George Lee and Yifei Ming and Binz Roy and Varun Sakalkar and Vishy Tirumalashetty and Burak Gokturk},
+  year   = {2026}
+}
+```
