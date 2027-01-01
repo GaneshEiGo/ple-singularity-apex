@@ -1,0 +1,13 @@
+{
+  "checkpoint_a_obj": 13.0,
+  "checkpoint_b_obj": 13.0,
+  "g_feasible": 1,
+  "relaxed_bound": 13.0,
+  "solver_used": "exact_comparison",
+  "solver_status": "OPTIMAL",
+  "duality_gap": 0.0,
+  "rmi": 1.0,
+  "stop_optimizing": true,
+  "source_script": "solve_memo.py",
+  "source_artifact": "output/CFDME-2025-041_E119_validation_memo.docx"
+}
